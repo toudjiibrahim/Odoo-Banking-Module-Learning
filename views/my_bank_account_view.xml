@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="account_view_form" model="ir.ui.view">
+        <field name="name">Account Form View</field>
+        <field name="model">my_bank.account</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button type="object" name="action_deposit" string="Deposit" class="oe_highlight" />
+                    <button type="object" name="action_withdraw" string="Withdraw" />
+                </header>
+                <sheet>
+                    <group>    
+                        <group string="Holder Informations">
+                            <field name="name" />
+                        </group>
+                        <group string="Account Informations">
+                            <field name="account_number" />
+                            <field name="balance" />
+                            <field name="account_type" />
+                            <field name="date_opened" />
+                            <field name="active" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="account_view_tree" model="ir.ui.view">
+        <field name="name">Account Tree View</field>
+        <field name="model">my_bank.account</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+                <field name="account_number" />
+                <field name="balance" />
+                <field name="account_type" optional="1" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="account_action" model="ir.actions.act_window">
+        <field name="name">My Bank Action</field>
+        <field name="res_model">my_bank.account</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="my_bank_account_menu"
+        name="Accounts"
+        action="account_action"
+        parent="my_bank_root_menu"
+        sequence="10"/>
+
+</odoo>

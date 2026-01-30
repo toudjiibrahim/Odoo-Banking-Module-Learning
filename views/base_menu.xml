@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem
+        id="my_bank_root_menu"
+        name="Al-Barakah Bank"
+        sequence="10"/>
+
+</odoo>
